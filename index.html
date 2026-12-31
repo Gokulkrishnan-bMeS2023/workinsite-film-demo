@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>WorkInSite: construction film demo</title>
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <img src="logo.png" alt="">
+    <strong>WorkInSite</strong>
+    <a href="https://lavanyabmes.github.io/WorkInSite-Portfolio/index.html#download">Download Now</a>
+  </header>
+
+  <!-- 1. The scroll animation -->
+  <section id="film" aria-label="A building going up step by step as you scroll">
+    <div class="stage" id="stage">
+      <canvas id="screen" aria-hidden="true"></canvas>
+      <div class="shade"></div>
+
+      <!-- data-from / data-to: when each caption shows, 0 = start of the build, 1 = end -->
+      <div class="caption" data-from="0" data-to="0.08" data-step="Start">
+        <h1>Watch a site become a building.</h1><p>Scroll to build it, from empty plot to finished homes.</p>
+      </div>
+      <div class="caption" data-from="0.08" data-to="0.24" data-step="Foundation">
+        <h2>Lay the foundation</h2><p>Create the site and add the client.</p>
+      </div>
+      <div class="caption" data-from="0.24" data-to="0.38" data-step="Ground floor">
+        <h2>Set the columns</h2><p>Mark attendance for every worker, every day.</p>
+      </div>
+      <div class="caption" data-from="0.38" data-to="0.66" data-step="Structure">
+        <h2>Raise the floors</h2><p>Track materials and suppliers as they arrive.</p>
+      </div>
+      <div class="caption" data-from="0.66" data-to="0.84" data-step="Walls">
+        <h2>Close the walls</h2><p>Keep every payment in one place.</p>
+      </div>
+      <div class="caption" data-from="0.84" data-to="1" data-step="Handover">
+        <h2>Hand over the keys</h2><p>Your site, your control, start to finish.</p>
+        <a class="button" href="https://lavanyabmes.github.io/WorkInSite-Portfolio/index.html#download">Download Now</a>
+      </div>
+
+      <div class="controls">
+        <button id="play" type="button">Play video</button>
+        <div class="steps" id="steps"></div>
+      </div>
+      <p class="loading" id="loading" role="status">Loading 0%</p>
+    </div>
+  </section>
+
+  <!-- 2. Story -->
+  <section class="story">
+    <h2>Every day on that site had people, materials and money to track.</h2>
+    <p>WorkInSite keeps all of it on your phone, so you know what is happening on site without being there.</p>
+  </section>
+
+  <!-- 3. Highlights -->
+  <section class="points">
+    <div><h3>Attendance</h3><p>Record who worked, on which site, on which day.</p></div>
+    <div><h3>Materials</h3><p>Log what arrived and which supplier brought it.</p></div>
+    <div><h3>Payments</h3><p>Keep client, supplier and worker transactions together.</p></div>
+  </section>
+
+  <!-- 4. Call to action -->
+  <section class="end">
+    <h2>Start your next site with WorkInSite</h2>
+    <a class="button" href="https://lavanyabmes.github.io/WorkInSite-Portfolio/index.html#download">Download Now</a>
+  </section>
+
+  <!-- 5. Footer. It tells visitors the pictures are AI-made. -->
+  <footer>
+    <span>WorkInSite</span>
+    <span>Building video made with AI (HeyGen Video 1), for illustration.</span>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

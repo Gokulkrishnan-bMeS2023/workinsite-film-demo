@@ -1,0 +1,57 @@
+:root { --night: #14130e; --yellow: rgb(250, 212, 39); --ink: #2f2809; --paper: #f4f1e6; --muted: #c4beab; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--night); color: var(--paper); }
+h1, h2, h3, p { margin: 0; }
+
+header { position: fixed; inset: 0 0 auto; z-index: 10; display: flex; align-items: center; gap: 12px; height: 68px;
+  padding: 0 clamp(16px, 4vw, 56px); background: #fff; color: #333; }
+header img { height: 42px; }
+header strong { font-size: 1.35rem; letter-spacing: -.02em; }
+header a { margin-left: auto; }
+header a, .button { display: inline-block; padding: 12px 22px; border-radius: 99px; background: var(--yellow); color: var(--ink); font-weight: 700; text-decoration: none; white-space: nowrap; }
+
+/* Taller = the film plays more slowly */
+#film { height: 850vh; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+#screen { position: absolute; left: 0; top: 68px; width: 100%; height: calc(100% - 68px); display: block; }
+.shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(20, 19, 14, .94) 0%, rgba(20, 19, 14, .72) 20%, rgba(20, 19, 14, 0) 42%); }
+
+.caption { position: absolute; left: clamp(20px, 5vw, 80px); right: 20px; bottom: 98px; opacity: 0; visibility: hidden; }
+.caption h1, .caption h2 { font-size: clamp(2rem, 1.3rem + 2vw, 3.25rem); line-height: 1; font-weight: 800; letter-spacing: -.04em; text-wrap: balance; }
+.caption p { margin-top: 10px; font-size: clamp(1rem, .9rem + .5vw, 1.3rem); }
+.caption .button { position: absolute; right: clamp(0px, 5vw - 20px, 60px); bottom: 0; }
+
+.controls { position: absolute; left: clamp(20px, 5vw, 80px); right: clamp(20px, 5vw, 80px); bottom: 32px; display: flex; align-items: center; gap: 20px; }
+#play { min-width: 128px; height: 46px; border: 0; border-radius: 99px; background: #fff; color: var(--ink); font: 700 1rem var(--font-family-base); cursor: pointer; }
+.steps { flex: 1; display: flex; gap: 8px; }
+.steps button { flex: 1; min-width: 0; padding: 12px 0; border: 0; background: none; color: var(--muted); text-align: left; font: 600 .875rem var(--font-family-base); cursor: pointer; }
+.steps button[aria-current] { color: #fff; }
+.steps i { display: block; height: 4px; margin-bottom: 8px; border-radius: 4px; background: rgba(255, 255, 255, .28); overflow: hidden; }
+.steps b { display: block; height: 100%; background: var(--yellow); transform: scaleX(0); transform-origin: left; }
+.loading { position: absolute; right: clamp(16px, 4vw, 56px); top: 88px; padding: 8px 14px; border-radius: 99px; background: rgba(20, 19, 14, .85); font-size: .875rem; font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+.story { padding: clamp(80px, 12vw, 170px) clamp(20px, 5vw, 80px); }
+.story h2 { max-width: 20ch; font-size: clamp(2rem, 1.2rem + 3vw, 4rem); line-height: 1.08; font-weight: 800; letter-spacing: -.03em; text-wrap: balance; }
+.story p { max-width: 52ch; margin-top: 24px; color: var(--muted); line-height: 1.6; }
+.points { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(24px, 4vw, 64px); padding: 0 clamp(20px, 5vw, 80px) clamp(80px, 10vw, 140px); }
+.points h3 { font-weight: 700; color: var(--yellow); }
+.points p { margin-top: 8px; color: var(--muted); line-height: 1.6; }
+.end { padding: clamp(64px, 9vw, 120px) clamp(20px, 5vw, 80px); background: var(--yellow); color: var(--ink); }
+.end h2 { max-width: 18ch; margin-bottom: 28px; font-size: clamp(2rem, 1.2rem + 3vw, 3.75rem); line-height: 1.05; font-weight: 800; letter-spacing: -.03em; }
+.end .button { background: var(--ink); color: #fff; }
+footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; padding: 28px clamp(20px, 5vw, 80px); color: var(--muted); font-size: .875rem; }
+footer a { color: inherit; }
+
+@media (max-width: 767px) {
+  #screen { height: 62svh; }
+  .shade { background: linear-gradient(0deg, var(--night) 0%, var(--night) 32%, rgba(20, 19, 14, 0) 52%); }
+  .caption { bottom: 104px; }
+  .caption h1, .caption h2 { max-width: 12ch; font-size: 2.5rem; }
+  .caption .button { position: static; margin-top: 18px; }
+  .steps span { display: none; }
+  .steps i { margin: 0; }
+  .steps button { padding: 20px 0; }
+  .points { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { #play { display: none; } }
